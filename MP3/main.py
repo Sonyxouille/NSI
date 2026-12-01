@@ -1,14 +1,15 @@
 import random
-voiture = []
+
+voitures = []
 
 class Voiture:
-    def __init__(self,immatriculation,marque,nom_proprio,abonnement,place):
+    def __init__(self, immatriculation, marque, nom_proprio, abonnement, place):
         self.immatriculation = immatriculation
         self.marque = marque
         self.nom_proprio = nom_proprio
         self.abonnement = abonnement
         self.place = place
-        voiture.append(self)
+        voitures.append(self)
 
     def get_immatriculation(self):
         return self.immatriculation
@@ -27,59 +28,53 @@ class Voiture:
 
 class Parking:
     def __init__(self) -> None:
-        self.parking = [False] * 480
+        self.places = {}
+        for etage in range(5):
+             for place in range(1, 81):
+                  self.places[etage * 100 + place] = None
         self.abonne = []
-        for i in voiture:
-            if i.get_abonnement() == True:
-                self.abonne.append(i)
-                if i.get_place() == None:
-                    etage = random.randint(0,4) * 100
-                    place = random.randint(0,79)
-                    n = 0
-                    for j in self.parking:
-                        if j != False:
-                            n+=1
-                    if n < 400:
-                        while self.parking[(etage + place)] != False:
-                            etage = random.randint(0,4) * 100
-                            place = random.randint(0,79)
-                        i.place = etage + place
-                        self.parking[i.place] = True
-                    else:
-                        i.abonnement = False
-                        print(f"i a était désabonné pour manque de place dans le parking")
-                self.parking[i.get_place()] = True
+        for v in voitures:
+            if v.get_abonnement():
+                self.abonner(v)
 
-    def recup_donnees_voiture(self,voiture):
-        immatriculation = voiture.get_immatriculation()
-        marque = voiture.get_marque()
-        nom_proprio = voiture.get_proprio()
-        abonnement = voiture.get_abonnement()
-        place = voiture.get_place()
-        return immatriculation,marque,nom_proprio,abonnement,place
+    def recup_donnees_voiture(self, v):
+            return (v.get_immatriculation(), v.get_marque(), v.get_proprio(),
+                    v.get_abonnement(), v.get_place())
 
-    def inscription(self,voiture):
-        if voiture.abonnement == True:
-            return
-        etage = random.randint(0,4) * 100
-        place = random.randint(0,79)
-        n = 0
-        for i in self.parking:
-            if i != False:
-                n+=1
-        if n < 400:
-            while self.parking[(etage + place)] != False:
-                etage = random.randint(0,4) * 100
-                place = random.randint(0,79)
-            voiture.place = etage + place
-            self.parking[voiture.place] = True
-            voiture.abonnement = True
-            self.abonne.append(voiture)
-            return f"Vous êtes maintenant abonné et vous avez la place {voiture.place}"
-        return f"Vous ne pouvez pas vous abonné, parking plein"
+    def place_non_reserve(self):
+        reservees = []
+        for a in self.abonne:
+            reservees.append(a.get_place())
+        dispo = []
+        for place in self.places:
+            if place not in reservees:
+                dispo.append(place)
+        return random.choice(dispo)
+
+    def abonner(self, v):
+        if v in self.abonne:
+            return "Vous êtes déja abonné"
+
+        if len(self.abonne) >= 400:
+            v.abonnement = False
+            return f"{v.get_immatriculation()} ne peut pas s'abonné : parking plein"
+
+        if v.get_place() is None:
+            v.place = self.place_non_reserve
+        v.abonnement = True
+        self.abonne.append(v)
+        return f"Vous êtes abonné et avez la place {v.get_place()}"
+
+    def desabonner(self, v):
+        if v not in self.abonne:
+            return "Vous n'êtes pas abonné"
+        self.abonne.remove(v)
+        v.abonnement = False
+        v.place = None
+        return "Vous n'êtes plus abonné"
 
 tuture = Voiture("AEK","AUDI","PAUL",False,None)
 parking = Parking()
 print(parking.recup_donnees_voiture(tuture))
-print(parking.inscription(tuture))
 print(parking.recup_donnees_voiture(tuture))
+print(parking.place_non_reserve())
