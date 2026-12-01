@@ -73,6 +73,14 @@ class Parking:
         v.place = None
         return "Vous n'êtes plus abonné"
 
+    def affecter(self, v, place):
+        if place not in self.places:
+            return "Cette place n'existe pas"
+        if self.places[place] is not None:
+            return "Place déjà occupée"
+        self.places[place] = v
+        return f""
+
 tuture = Voiture("AEK","AUDI","PAUL",False,None)
 parking = Parking()
 print(parking.recup_donnees_voiture(tuture))
