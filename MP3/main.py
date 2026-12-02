@@ -79,7 +79,23 @@ class Parking:
         if self.places[place] is not None:
             return "Place déjà occupée"
         self.places[place] = v
-        return f""
+        return f"La voiture immatriculée {v.get_immatriculation()} est garée à la place {place}"
+
+    def liberer(self, place):
+        if place in self.places:
+            self.places[place] = None
+
+    def est_libre(self, place):
+        if self.places[place] == None:
+            return True
+        else:
+            return False
+
+    def quelle_voiture(self, place):
+        return self.places[place]
+
+    def places_abonnes_occupees_par_autres(self):
+        pass
 
 tuture = Voiture("AEK","AUDI","PAUL",False,None)
 parking = Parking()
