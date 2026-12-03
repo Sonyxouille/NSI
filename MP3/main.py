@@ -60,7 +60,7 @@ class Parking:
             return f"{v.get_immatriculation()} ne peut pas s'abonné : parking plein"
 
         if v.get_place() is None:
-            v.place = self.place_non_reserve
+            v.place = self.place_non_reserve()
         v.abonnement = True
         self.abonne.append(v)
         return f"Vous êtes abonné et avez la place {v.get_place()}"
@@ -94,15 +94,46 @@ class Parking:
     def quelle_voiture(self, place):
         return self.places[place]
 
-    def places_abonnes_occupees_par_autres(self):
+    def places_abonnes_occupees(self):
         resultat = []
         for a in self.abonne:
             if self.places[a.get_place()] != None and self.places[a.get_place()] != a:
                 resultat.append(a.get_place())
         return resultat
 
-tuture = Voiture("AEK","AUDI","PAUL",False,None)
+    def nb_places_libres(self):
+            reservees = []
+            compteur = 0
+            for a in self.abonne:
+                reservees.append(a.get_place())
+            print(self.places.items())
+            for n,v in self.places.items():
+                if v == None and n not in reservees:
+                    compteur += 1
+            return compteur
+
+    def afficher_niveau(self, niveau):
+        reservees = []
+        for a in self.abonne:
+            reservees.append(a.get_place())
+        for i in range(1, 81, 20):
+            ligne = ""
+            for p in range(i, i + 20):
+                n = niveau * 100 + p
+                if self.places[n] is not None:
+                    ligne += "X "
+                elif n in reservees:
+                    ligne += "R "
+                else:
+                    ligne += ". "
+            print(ligne)
+
+paul = Voiture("AEK","AUDI","PAUL",False,None)
 parking = Parking()
-print(parking.recup_donnees_voiture(tuture))
-print(parking.recup_donnees_voiture(tuture))
-print(parking.place_non_reserve())
+print(parking.recup_donnees_voiture(paul))
+print(parking.abonner(paul))
+print(parking.affecter(paul, paul.get_place()))
+print(parking.est_libre(paul.get_place()))
+print(parking.nb_places_libres())
+print(parking.places_abonnes_occupees())
+parking.afficher_niveau(paul.get_place() // 100) # Je divise par 100 pour afficher le niveau
