@@ -95,7 +95,11 @@ class Parking:
         return self.places[place]
 
     def places_abonnes_occupees_par_autres(self):
-        pass
+        resultat = []
+        for a in self.abonne:
+            if self.places[a.get_place()] != None and self.places[a.get_place()] != a:
+                resultat.append(a.get_place())
+        return resultat
 
 tuture = Voiture("AEK","AUDI","PAUL",False,None)
 parking = Parking()
