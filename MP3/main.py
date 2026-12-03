@@ -43,9 +43,9 @@ class Parking:
 
     def place_non_reserve(self):
         reservees = []
+        dispo = []
         for a in self.abonne:
             reservees.append(a.get_place())
-        dispo = []
         for place in self.places:
             if place not in reservees:
                 dispo.append(place)
