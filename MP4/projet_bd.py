@@ -70,6 +70,36 @@ def rechercher(attribut, valeur):
     return cur.fetchall()
 
 
+def rechercher_plusieurs_attributs():
+    nombre = input("Combien d'attributs utiliser (2 à 5) ? ").strip()
+
+    while not nombre.isdigit() or int(nombre) < 2 or int(nombre) > 5:
+        print("Saisissez un nombre entre 2 et 5.")
+        nombre = input("Combien d'attributs utiliser (2 à 5) ? ").strip()
+
+    attributs = []
+    valeurs = []
+
+    for i in range(int(nombre)):
+        attribut = demander_attribut()
+
+        while attribut in attributs:
+            print("Cet attribut a déjà été choisi.")
+            attribut = demander_attribut()
+
+        attributs.append(attribut)
+        valeur = input("Valeur pour " + attribut + " : ").strip()
+        valeurs.append(valeur)
+
+    conditions = []
+    for attribut in attributs:
+        conditions.append(attribut + " = ?")
+
+    requete = "SELECT * FROM ANNUAIRE WHERE " + " AND ".join(conditions)
+    cur.execute(requete, valeurs)
+    afficher_resultats(cur.fetchall())
+
+
 def afficher_resultats(resultats):
     if len(resultats) == 0:
         print("enregistrement inconnu")
@@ -103,7 +133,7 @@ def ajouter_enregistrements():
         nombre = input("Combien d'enregistrements voulez-vous ajouter ? ")
 
     for i in range(1, int(nombre) + 1):
-        print("ajout n°", i, "expression régulière:")
+        print("ajout n°", i)
         saisie = input(
             "nom, prenom, numéro de téléphone (commence par 0), email, qualité\n"
             "(peut être vide mettre 1 espace après la virgule): "
@@ -151,16 +181,19 @@ def afficher_repertoire():
 
 def menu_recherche():
     print("1- Voir tout le répertoire")
-    print("2- Rechercher un enregistrement")
+    print("2- Rechercher par un attribut")
+    print("3- Rechercher par plusieurs attributs")
     choix = input("Quel est votre choix ? ").strip()
 
-    while choix not in ["1", "2"]:
+    while choix not in ["1", "2", "3"]:
         choix = input("Quel est votre choix ? ").strip()
 
     if choix == "1":
         afficher_repertoire()
-    else:
+    elif choix == "2":
         rechercher_enregistrement()
+    else:
+        rechercher_plusieurs_attributs()
 
 
 def modifier_enregistrement():
@@ -175,7 +208,7 @@ def modifier_enregistrement():
     afficher_resultats(resultats)
     id_enregistrement = input("Saisissez l'id de l'enregistrement à modifier : ").strip()
 
-    cur.execute("SELECT * FROM ANNUAIRE WHERE id = ?", (id_enregistrement,))
+    cur.execute("SELECT * FROM ANNUAIRE WHERE id = ?", [id_enregistrement])
     enregistrement = cur.fetchone()
 
     if enregistrement is None:
@@ -208,12 +241,12 @@ def supprimer_enregistrement():
     afficher_resultats(resultats)
     id_enregistrement = input("Saisissez l'id de l'enregistrement à supprimer : ").strip()
 
-    cur.execute("SELECT * FROM ANNUAIRE WHERE id = ?", (id_enregistrement,))
+    cur.execute("SELECT * FROM ANNUAIRE WHERE id = ?", [id_enregistrement])
     if cur.fetchone() is None:
         print("enregistrement inconnu")
         return
 
-    cur.execute("DELETE FROM ANNUAIRE WHERE id = ?", (id_enregistrement,))
+    cur.execute("DELETE FROM ANNUAIRE WHERE id = ?", [id_enregistrement])
     conn.commit()
     print("Enregistrement supprimé.")
 
@@ -247,6 +280,4 @@ def menu():
     cur.close()
     conn.close()
 
-
-if __name__ == "__main__":
-    menu()
+menu()
