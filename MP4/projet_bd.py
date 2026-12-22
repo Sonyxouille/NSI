@@ -163,3 +163,36 @@ def menu_recherche():
         rechercher_enregistrement()
 
 
+def modifier_enregistrement():
+    attribut = demander_attribut()
+    valeur = input("Valeur à rechercher : ").strip()
+    resultats = rechercher(attribut, valeur)
+
+    if len(resultats) == 0:
+        print("enregistrement inconnu")
+        return
+
+    afficher_resultats(resultats)
+    id_enregistrement = input("Saisissez l'id de l'enregistrement à modifier : ").strip()
+
+    cur.execute("SELECT * FROM ANNUAIRE WHERE id = ?", (id_enregistrement,))
+    enregistrement = cur.fetchone()
+
+    if enregistrement is None:
+        print("enregistrement inconnu")
+        return
+
+    nouvel_attribut = demander_attribut()
+    nouvelle_valeur = input("Nouvelle valeur : ").strip()
+
+    if nouvel_attribut == "telephone":
+        while not nouvelle_valeur.startswith("0") or len(nouvelle_valeur) != 10 or not nouvelle_valeur.isdigit():
+            print("Le numéro de téléphone doit commencer par 0 et contenir 10 chiffres.")
+            nouvelle_valeur = input("Nouvelle valeur : ").strip()
+
+    requete = "UPDATE ANNUAIRE SET " + nouvel_attribut + " = ? WHERE id = ?"
+    cur.execute(requete, (nouvelle_valeur, id_enregistrement))
+    conn.commit()
+    print("Enregistrement modifié.")
+
+
