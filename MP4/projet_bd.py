@@ -139,3 +139,13 @@ def rechercher_enregistrement():
     afficher_resultats(rechercher(attribut, valeur))
 
 
+def afficher_repertoire():
+    cur.execute("SELECT * FROM ANNUAIRE")
+    resultats = cur.fetchall()
+
+    if len(resultats) == 0:
+        print("Le répertoire est vide.")
+    else:
+        afficher_resultats(resultats)
+
+
