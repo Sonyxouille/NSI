@@ -84,3 +84,14 @@ def afficher_resultats(resultats):
             print()
 
 
+def demander_attribut():
+    print("Attribut : nom, prenom, telephone, email, qualite")
+    attribut = input("Quel attribut ? ").strip().lower()
+
+    while attribut not in ["nom", "prenom", "telephone", "email", "qualite"]:
+        print("Attribut inconnu.")
+        attribut = input("Quel attribut ? ").strip().lower()
+
+    return attribut
+
+
