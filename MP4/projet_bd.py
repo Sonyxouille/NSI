@@ -149,3 +149,17 @@ def afficher_repertoire():
         afficher_resultats(resultats)
 
 
+def menu_recherche():
+    print("1- Voir tout le répertoire")
+    print("2- Rechercher un enregistrement")
+    choix = input("Quel est votre choix ? ").strip()
+
+    while choix not in ["1", "2"]:
+        choix = input("Quel est votre choix ? ").strip()
+
+    if choix == "1":
+        afficher_repertoire()
+    else:
+        rechercher_enregistrement()
+
+
