@@ -196,3 +196,25 @@ def modifier_enregistrement():
     print("Enregistrement modifié.")
 
 
+def supprimer_enregistrement():
+    attribut = demander_attribut()
+    valeur = input("Valeur de l'enregistrement à supprimer : ").strip()
+    resultats = rechercher(attribut, valeur)
+
+    if len(resultats) == 0:
+        print("enregistrement inconnu")
+        return
+
+    afficher_resultats(resultats)
+    id_enregistrement = input("Saisissez l'id de l'enregistrement à supprimer : ").strip()
+
+    cur.execute("SELECT * FROM ANNUAIRE WHERE id = ?", (id_enregistrement,))
+    if cur.fetchone() is None:
+        print("enregistrement inconnu")
+        return
+
+    cur.execute("DELETE FROM ANNUAIRE WHERE id = ?", (id_enregistrement,))
+    conn.commit()
+    print("Enregistrement supprimé.")
+
+
