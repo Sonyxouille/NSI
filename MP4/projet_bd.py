@@ -133,3 +133,9 @@ def ajouter_enregistrements():
         print("Enregistrement ajouté.")
 
 
+def rechercher_enregistrement():
+    attribut = demander_attribut()
+    valeur = input("Valeur à rechercher : ").strip()
+    afficher_resultats(rechercher(attribut, valeur))
+
+
