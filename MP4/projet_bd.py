@@ -95,3 +95,41 @@ def demander_attribut():
     return attribut
 
 
+def ajouter_enregistrements():
+    nombre = input("Combien d'enregistrements voulez-vous ajouter ? ")
+
+    while not nombre.isdigit() or int(nombre) <= 0:
+        print("Veuillez saisir un nombre entier positif.")
+        nombre = input("Combien d'enregistrements voulez-vous ajouter ? ")
+
+    for i in range(1, int(nombre) + 1):
+        print("ajout n°", i, "expression régulière:")
+        saisie = input(
+            "nom, prenom, numéro de téléphone (commence par 0), email, qualité\n"
+            "(peut être vide mettre 1 espace après la virgule): "
+        )
+
+        valeurs = saisie.split(",")
+
+        while len(valeurs) != 5:
+            print("Veuillez saisir les 5 informations séparées par des virgules.")
+            saisie = input(
+                "nom, prenom, numéro de téléphone (commence par 0), email, qualité\n"
+                "(peut être vide mettre 1 espace après la virgule): "
+            )
+            valeurs = saisie.split(",")
+
+        nom = valeurs[0].strip()
+        prenom = valeurs[1].strip()
+        telephone = valeurs[2].strip()
+        email = valeurs[3].strip()
+        qualite = valeurs[4].strip()
+
+        while not telephone.startswith("0") or len(telephone) != 10 or not telephone.isdigit():
+            print("Le numéro de téléphone doit commencer par 0 et contenir 10 chiffres.")
+            telephone = input("numéro de téléphone : ").strip()
+
+        ajouter((nom, prenom, telephone, email, qualite))
+        print("Enregistrement ajouté.")
+
+
