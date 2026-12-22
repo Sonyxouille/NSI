@@ -70,3 +70,17 @@ def rechercher(attribut, valeur):
     return cur.fetchall()
 
 
+def afficher_resultats(resultats):
+    if len(resultats) == 0:
+        print("enregistrement inconnu")
+    else:
+        for resultat in resultats:
+            print("id :", resultat[0])
+            print("nom :", resultat[1])
+            print("prenom :", resultat[2])
+            print("telephone :", resultat[3])
+            print("email :", resultat[4])
+            print("qualite :", resultat[5])
+            print()
+
+
