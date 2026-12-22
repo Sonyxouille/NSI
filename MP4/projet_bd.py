@@ -1,6 +1,5 @@
 import sqlite3
 
-
 conn = sqlite3.connect("annuaire.db")
 cur = conn.cursor()
 
@@ -15,7 +14,6 @@ cur.execute("""
     )""")
 conn.commit()
 
-
 def ajouter(data):
     cur.execute(
         "INSERT INTO ANNUAIRE(nom, prenom, telephone, email, qualite) "
@@ -24,48 +22,12 @@ def ajouter(data):
     )
     conn.commit()
 
-
-def remove_tel(data):
-    cur.execute("DELETE FROM ANNUAIRE WHERE telephone = ?", data)
-    conn.commit()
-
-
-def remove_email(data):
-    cur.execute("DELETE FROM ANNUAIRE WHERE email = ?", data)
-    conn.commit()
-
-
-def remove_nomprenom(data):
-    cur.execute("DELETE FROM ANNUAIRE WHERE nom = ? AND prenom = ?", data)
-    conn.commit()
-
-
-def search_prenom(data):
-    cur.execute("SELECT * FROM ANNUAIRE WHERE prenom = ?", data)
-    return cur.fetchall()
-
-
-def search_nom(data):
-    cur.execute("SELECT * FROM ANNUAIRE WHERE nom = ?", data)
-    return cur.fetchall()
-
-
-def search_tel(data):
-    cur.execute("SELECT * FROM ANNUAIRE WHERE telephone = ?", data)
-    return cur.fetchall()
-
-
-def search_email(data):
-    cur.execute("SELECT * FROM ANNUAIRE WHERE email = ?", data)
-    return cur.fetchall()
-
-
 def rechercher(attribut, valeur):
     attributs = ["nom", "prenom", "telephone", "email", "qualite"]
     if attribut not in attributs:
         return []
 
-    requete = "SELECT * FROM ANNUAIRE WHERE " + attribut + " = ?"
+    requete = "SELECT * FROM ANNUAIRE WHERE " + attribut + " = ? COLLATE NOCASE"
     cur.execute(requete, [valeur])
     return cur.fetchall()
 
@@ -93,7 +55,7 @@ def rechercher_plusieurs_attributs():
 
     conditions = []
     for attribut in attributs:
-        conditions.append(attribut + " = ?")
+        conditions.append(attribut + " = ? COLLATE NOCASE")
 
     requete = "SELECT * FROM ANNUAIRE WHERE " + " AND ".join(conditions)
     cur.execute(requete, valeurs)
@@ -133,7 +95,7 @@ def ajouter_enregistrements():
         nombre = input("Combien d'enregistrements voulez-vous ajouter ? ")
 
     for i in range(1, int(nombre) + 1):
-        print("ajout n°", i)
+        print("ajout n°", i, "expression régulière : ")
         saisie = input(
             "nom, prenom, numéro de téléphone (commence par 0), email, qualité\n"
             "(peut être vide mettre 1 espace après la virgule): "
