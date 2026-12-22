@@ -218,3 +218,35 @@ def supprimer_enregistrement():
     print("Enregistrement supprimé.")
 
 
+def menu():
+    choix = ""
+
+    while choix != "5":
+        print()
+        print("1- Ajouter un ou plusieurs enregistrements")
+        print("2- Rechercher dans le répertoire")
+        print("3- Modification d'un enregistrement")
+        print("4- Suppression d'un enregistrement")
+        print("5- Quitter")
+        print()
+
+        choix = input("Quel est votre choix ? ").strip()
+
+        while choix not in ["1", "2", "3", "4", "5"]:
+            choix = input("Quel est votre choix ? ").strip()
+
+        if choix == "1":
+            ajouter_enregistrements()
+        elif choix == "2":
+            menu_recherche()
+        elif choix == "3":
+            modifier_enregistrement()
+        elif choix == "4":
+            supprimer_enregistrement()
+
+    cur.close()
+    conn.close()
+
+
+if __name__ == "__main__":
+    menu()
